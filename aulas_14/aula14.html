@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 14 • War Room: Auditoria da Planta FANS & Projetos Finais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+            color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #deck-container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide {
+            flex: 0 0 100vw;
+            width: 100vw;
+            height: 100vh;
+            max-height: 100vh;
+            padding: 1.5rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+            opacity: 0.15;
+            transform: scale(0.97);
+            transition: all 0.4s ease-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.82);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 1.25rem;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        #progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            z-index: 100;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+            transition: width 0.3s ease;
+        }
+
+        #slide-counter {
+            position: fixed;
+            bottom: 1.2rem;
+            right: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 100;
+            letter-spacing: 0.05em;
+        }
+
+        #nav-controls {
+            position: fixed;
+            bottom: 1.2rem;
+            left: 2rem;
+            display: flex;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #38bdf8;
+            color: #0f172a;
+            transform: scale(1.08);
+        }
+
+        @media print {
+            body { overflow: visible !important; height: auto !important; background: #030712 !important; }
+            #deck-container { display: block !important; transform: none !important; width: 100% !important; height: auto !important; }
+            #progress-bar-container, #slide-counter, #nav-controls { display: none !important; }
+            .slide {
+                opacity: 1 !important;
+                transform: none !important;
+                page-break-after: always !important;
+                height: 100vh !important;
+                max-height: 100vh !important;
+                padding: 1.2rem 2rem !important;
+            }
+        }
+
+        code { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body>
+    <div id="progress-bar-container"><div id="progress-bar"></div></div>
+    <div id="slide-counter">SLIDE <span id="current-slide">1</span> / <span id="total-slides">53</span></div>
+
+    <div id="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()" title="Slide Anterior (←)">❮</button>
+        <button class="nav-btn" onclick="nextSlide()" title="Próximo Slide (→)">❯</button>
+    </div>
+
+    <main id="deck-container">
+
+        <!-- ========================================== -->
+        <!-- SLIDE 01: CAPA MASTER                      -->
+        <!-- ========================================== -->
+        <section class="slide active">
+            <div class="max-w-6xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    AULA 14 • LABORATÓRIO DE AUDITORIA & FEEDBACK
+                </span>
+
+                <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tight mb-4 text-white leading-tight">
+                    WAR ROOM:<br>
+                    <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
+                        A AUDITORIA DA PLANTA FANS
+                    </span>
+                </h1>
+
+                <p class="text-2xl md:text-3xl text-slate-200 max-w-4xl font-semibold mb-8 leading-snug">
+                    Análise técnica das topologias reais entregues pela turma: acertos de engenharia, loops e roteamento.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-4xl">
+                    <div class="glass-card p-5 border-t-4 border-cyan-400">
+                        <div class="text-xs text-cyan-400 font-bold uppercase mb-1">Missão Prática</div>
+                        <div class="text-xl font-black text-white">Planta da Faculdade FANS</div>
+                    </div>
+                    <div class="glass-card p-5 border-t-4 border-indigo-400">
+                        <div class="text-xs text-indigo-400 font-bold uppercase mb-1">Premissa Oficial</div>
+                        <div class="text-xl font-black text-white">1 PC = 21 PCs Autorizado</div>
+                    </div>
+                    <div class="glass-card p-5 border-t-4 border-emerald-400">
+                        <div class="text-xs text-emerald-400 font-bold uppercase mb-1">Método de Correção</div>
+                        <div class="text-xl font-black text-white">Auditoria Real das Imagens</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 02: OS 3 PILARES DA AUDITORIA       -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    DIRETRIZES DA HOMOLOGAÇÃO
+                </span>
+
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6 text-white">
+                    O QUE A AUDITORIA ANALISA NAS IMAGENS?
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-left">
+                    <div class="glass-card p-6 border-l-4 border-cyan-400 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-black text-cyan-400 mb-2">01</div>
+                            <h3 class="text-2xl font-black text-white mb-2">Hierarquia de Switches</h3>
+                            <p class="text-xl text-slate-200 leading-relaxed font-medium">
+                                Existência de um <strong>Switch Core Central</strong> interligando os switches setoriais em topologia estrela.
+                            </p>
+                        </div>
+                        <div class="mt-4 text-sm text-cyan-300 font-mono bg-cyan-950/40 p-2 rounded">✓ Setores bem divididos</div>
+                    </div>
+
+                    <div class="glass-card p-6 border-l-4 border-indigo-400 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-black text-indigo-400 mb-2">02</div>
+                            <h3 class="text-2xl font-black text-white mb-2">Integridade de Camada 2</h3>
+                            <p class="text-xl text-slate-200 leading-relaxed font-medium">
+                                Cabos conectados corretamente, sem <strong>loops em triângulo</strong> que colapsem o Spanning-Tree.
+                            </p>
+                        </div>
+                        <div class="mt-4 text-sm text-indigo-300 font-mono bg-indigo-950/40 p-2 rounded">✓ Zero tempestades de broadcast</div>
+                    </div>
+
+                    <div class="glass-card p-6 border-l-4 border-emerald-400 flex flex-col justify-between">
+                        <div>
+                            <div class="text-3xl font-black text-emerald-400 mb-2">03</div>
+                            <h3 class="text-2xl font-black text-white mb-2">Camada 3 & Serviços</h3>
+                            <p class="text-xl text-slate-200 leading-relaxed font-medium">
+                                <strong>Roteador para comunicação Inter-VLAN</strong>, servidores centrais e Wi-Fi em modo Bridge transparente.
+                            </p>
+                        </div>
+                        <div class="mt-4 text-sm text-emerald-300 font-mono bg-emerald-950/40 p-2 rounded">✓ Sem Duplo NAT doméstico</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 03: REQUISITO 1 - LAB 1 E DIMENSIONAMENTO -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    CRITÉRIO DE HOMOLOGAÇÃO #01
+                </span>
+                <div class="text-5xl mb-2">🖥️</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-white">
+                    LAB 1: <span class="text-cyan-400">DIMENSIONAMENTO DA BANCADA</span>
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-cyan-400 w-full text-left space-y-4">
+                    <div class="flex items-start gap-4">
+                        <span class="text-2xl text-cyan-400 font-black">🎯</span>
+                        <div>
+                            <h3 class="text-2xl font-black text-white">A Capacidade Exigida:</h3>
+                            <p class="text-xl text-slate-200 font-medium">O Laboratório 1 abriga 21 alunos. Um switch de 24 portas (Catalyst 2960) atende perfeitamente a bancada inteira.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <span class="text-2xl text-emerald-400 font-black">✓</span>
+                        <div>
+                            <h3 class="text-2xl font-black text-white">Modelagem Autorizada pelo Professor:</h3>
+                            <p class="text-xl text-slate-200 font-medium">O uso de 1 único ícone com legenda (ex: <code>1 PC = 21 PCs</code>) foi autorizado para simplificar o diagrama e priorizar a visão sistêmica da rede!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <span class="text-2xl text-indigo-400 font-black">🔍</span>
+                        <div>
+                            <h3 class="text-2xl font-black text-indigo-300">O Que a Auditoria Verifica na Imagem:</h3>
+                            <p class="text-xl text-slate-200 font-medium">Se o Switch do LAB 1 possui conexão de uplink dedicada para o Switch Central da faculdade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 04: REQUISITO 2 - SWITCH CENTRAL     -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    CRITÉRIO DE HOMOLOGAÇÃO #02
+                </span>
+                <div class="text-5xl mb-2">🖧</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-white">
+                    NÚCLEO: <span class="text-indigo-400">O SWITCH CENTRAL</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left">
+                    <div class="glass-card p-6 border-l-4 border-indigo-400 space-y-3">
+                        <div class="text-xs text-indigo-400 font-bold uppercase">Arquitetura Correta</div>
+                        <h3 class="text-2xl font-black text-white">Concentrador de Uplinks</h3>
+                        <p class="text-xl text-slate-200 font-medium leading-relaxed">
+                            O Switch Core recebe os cabos de rede vindos dos switches setoriais (Secretaria, Coordenação, TI, Labs e CFTV).
+                        </p>
+                        <div class="text-emerald-300 text-sm font-mono">✓ Topologia estrela estendida limpa</div>
+                    </div>
+
+                    <div class="glass-card p-6 border-l-4 border-rose-500 space-y-3">
+                        <div class="text-xs text-rose-400 font-bold uppercase">O Erro Fatal nas Imagens</div>
+                        <h3 class="text-2xl font-black text-rose-300">Loops em Triângulo</h3>
+                        <p class="text-xl text-slate-200 font-medium leading-relaxed">
+                            Interligar switches entre si formando circuitos fechados causa tempestades de broadcast caso o Spanning-Tree não bloqueie uma das portas.
+                        </p>
+                        <div class="text-rose-300 text-sm font-mono">🛑 Evite fechar anéis sem planejamento!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 05: REQUISITO 3 - ROTEADOR INTER-VLAN-->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    CRITÉRIO DE HOMOLOGAÇÃO #03
+                </span>
+                <div class="text-5xl mb-2">🌐</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-white">
+                    ROTEAMENTO: <span class="text-emerald-400">COMUNICAÇÃO INTER-VLAN</span>
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    <div class="flex items-start gap-4">
+                        <span class="text-2xl text-emerald-400 font-black">⚡</span>
+                        <div>
+                            <h3 class="text-2xl font-black text-white">Switch L2 não Roteia!</h3>
+                            <p class="text-xl text-slate-200 font-medium">Os switches Catalyst 2960 apenas comutam na Camada 2. Para trafegar pacotes entre VLANs e setores diferentes, o Roteador é obrigatório.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <span class="text-2xl text-cyan-400 font-black">🔌</span>
+                        <div>
+                            <h3 class="text-2xl font-black text-white">Link Tronco (Trunk 802.1Q):</h3>
+                            <p class="text-xl text-slate-200 font-medium">Um cabo único entre o Switch Core e o Roteador utilizando subinterfaces lógicas para atender todas as sub-redes da faculdade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 06: REQUISITO 4 - SERVIDORES & WI-FI -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    CRITÉRIO DE HOMOLOGAÇÃO #04
+                </span>
+                <div class="text-5xl mb-2">📡</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-white">
+                    SERVIDORES & <span class="text-amber-400">WI-FI CORPORATIVO</span>
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left">
+                    <div class="glass-card p-6 border-l-4 border-amber-400 space-y-3">
+                        <div class="text-xs text-amber-400 font-bold uppercase">Serviços Centrais</div>
+                        <h3 class="text-2xl font-black text-white">DNS & Web da Faculdade</h3>
+                        <p class="text-xl text-slate-200 font-medium leading-relaxed">
+                            Servidores conectados diretamente no Core com IPs estáticos resolvendo <code>fans.edu.br</code> para toda a comunidade.
+                        </p>
+                        <div class="text-emerald-300 text-sm font-mono">✓ Acessível por todos os setores</div>
+                    </div>
+
+                    <div class="glass-card p-6 border-l-4 border-rose-500 space-y-3">
+                        <div class="text-xs text-rose-400 font-bold uppercase">Falha Frequente nas Imagens</div>
+                        <h3 class="text-2xl font-black text-rose-300">O Erro do Duplo NAT</h3>
+                        <p class="text-xl text-slate-200 font-medium leading-relaxed">
+                            Usar roteador doméstico via porta WAN isola o Wi-Fi em outra rede. O correto é usar <strong>Access Points em modo Bridge</strong>.
+                        </p>
+                        <div class="text-amber-300 text-sm font-mono">✓ Impressoras e servidores sempre visíveis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 07: TRABALHO 1 - IMAGEM -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-2">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                        AUDITORIA DE PROJETO #1 • TOPOLOGIA ORIGINAL
+                    </span>
+                    <span class="text-lg font-bold text-slate-300">Autor: <strong class="text-white">Pedro</strong></span>
+                </div>
+                <div class="glass-card p-2 w-full flex items-center justify-center bg-slate-950/80 border border-slate-700/60" style="height: 78vh;">
+                    <img src="fotos_trabalhos/Pedro.png" alt="Topologia Pedro" class="w-full h-full object-contain rounded-lg">
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 08: PONTO FORTE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PROJETO #1 (Pedro) • PONTO FORTE NA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">✅</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    Topologia Hierárquica Perfeita e Simétrica
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Hierarquia Notável:</strong> Switch central de distribuição (<code>SW-DISTRIBUICAO</code>) bem demarcado no topo da imagem.</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Switches Setoriais Dedicados:</strong> Setores organizados por função (<code>SW-COORD-DIR</code>, <code>SW-SEC-FIN</code>, <code>SW-LAB01</code> e <code>SW-CAM-SEG</code>).</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Inclusão de AP Wi-Fi e CFTV:</strong> Mapeou o Access Point para os alunos e switch próprio para câmeras.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 09: CORREÇÃO TÉCNICA -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PROJETO #1 (Pedro) • CORREÇÃO TÉCNICA DA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    Organização de Servidores e Troncos
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Servidores no Switch de Distribuição:</strong> Conectou servidores de arquivos e web no Core sem redundância física.</div>
+        <div class="text-xl text-slate-200 font-medium">💡 <strong>Representação Sintética Autorizada:</strong> O Pedro utilizou 1 PC com a legenda de 21 PCs, mantendo o diagrama extremamente limpo e executivo!</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 10: PONTO CRÍTICO -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-rose-500 bg-rose-950/60 text-rose-300">
+                    PROJETO #1 (Pedro) • FALHA DE ARQUITETURA
+                </span>
+                <div class="text-5xl mb-2">🛑</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-rose-400">
+                    Falta de Roteador / Gateway Inter-VLAN
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-rose-500 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-rose-200 font-medium">🛑 <strong>Todos os switches são Layer 2 (Catalyst 2960):</strong> Não há nenhum roteador na topologia da imagem.</div>
+        <div class="text-xl text-slate-200 font-medium">🛑 <strong>Impacto Técnico Real:</strong> Sem um Roteador configurado com <em>Router-on-a-Stick</em>, se os setores forem isolados em VLANs diferentes, a Secretaria <strong>nunca conseguirá pingar os servidores</strong>!</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 11: VEREDITO FINAL -->
+        <section class="slide">
+            <div class="max-w-4xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PROJETO #1 • VEREDITO OFICIAL DA AUDITORIA
+                </span>
+                
+                <h3 class="text-xl text-slate-400 font-bold uppercase mb-1">Aluno / Equipe</h3>
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight">
+                    Pedro
+                </h1>
+
+                <div class="glass-card p-6 w-full flex flex-col items-center justify-center border-t-4 border-cyan-400 mb-4">
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Status de Homologação</div>
+                    <div class="text-2xl md:text-3xl font-black text-emerald-400 mb-4">HOMOLOGADO COM RESSALVA DE CAMADA 3</div>
+
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Nota Final da Avaliação</div>
+                    <div class="text-6xl md:text-7xl font-black text-white font-mono tracking-tight">
+                        9,0 <span class="text-3xl text-slate-500 font-normal">/ 10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 12: TRABALHO 2 - IMAGEM -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-2">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                        AUDITORIA DE PROJETO #2 • TOPOLOGIA ORIGINAL
+                    </span>
+                    <span class="text-lg font-bold text-slate-300">Autor: <strong class="text-white">Matheus Pereira, Vinicius e Phellipe Harry</strong></span>
+                </div>
+                <div class="glass-card p-2 w-full flex items-center justify-center bg-slate-950/80 border border-slate-700/60" style="height: 78vh;">
+                    <img src="fotos_trabalhos/Matheus Pereira,Vinicius,Phellipe Harry.png" alt="Topologia Matheus Pereira, Vinicius e Phellipe Harry" class="w-full h-full object-contain rounded-lg">
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 13: PONTO FORTE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PROJETO #2 (Matheus Pereira, Vinicius e Phellipe Harry) • PONTO FORTE NA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">✅</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    Hierarquia com Switch Core & Zoneamento por Cores
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Switch Core Central:</strong> Criaram o <code>sw-core</code> concentrando servidores e distribuindo para os switches de acesso.</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Zoneamento Visual Exemplar:</strong> Divisão cromática intuitiva: Servidores (azul), Labs (verde), CPD (amarelo) e Salas (laranja).</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Estações da Direita Conectadas:</strong> Os computadores <code>PC6</code> a <code>PC10</code> convergem de forma organizada para o switch <code>sw-fans</code>.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 14: CORREÇÃO TÉCNICA -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PROJETO #2 (Matheus Pereira, Vinicius e Phellipe Harry) • CORREÇÃO TÉCNICA DA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    Correções de Engenharia da Imagem
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Loop em Triângulo:</strong> Cabo fechado entre <code>sw-core</code>, <code>sw-lab-03</code> e <code>sw-fans</code> requer STP para evitar tempestade de broadcast.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Modem sem Cabo:</strong> O modem da cantina foi inserido no layout ao lado do CPD, mas ficou sem cabo Ethernet.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Rede 100% L2:</strong> Falta Roteador com subinterfaces (Router-on-a-Stick) para interligar as VLANs dos laboratórios e salas.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 16: VEREDITO FINAL -->
+        <section class="slide">
+            <div class="max-w-4xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PROJETO #2 • VEREDITO OFICIAL DA AUDITORIA
+                </span>
+                
+                <h3 class="text-xl text-slate-400 font-bold uppercase mb-1">Aluno / Equipe</h3>
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight">
+                    Matheus Pereira, Vinicius e Phellipe Harry
+                </h1>
+
+                <div class="glass-card p-6 w-full flex flex-col items-center justify-center border-t-4 border-cyan-400 mb-4">
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Status de Homologação</div>
+                    <div class="text-2xl md:text-3xl font-black text-emerald-400 mb-4">HOMOLOGADO COM RESSALVA DE LOOP</div>
+
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Nota Final da Avaliação</div>
+                    <div class="text-6xl md:text-7xl font-black text-white font-mono tracking-tight">
+                        9,0 <span class="text-3xl text-slate-500 font-normal">/ 10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 16: TRABALHO 3 - IMAGEM -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-2">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                        AUDITORIA DE PROJETO #3 • TOPOLOGIA ORIGINAL
+                    </span>
+                    <span class="text-lg font-bold text-slate-300">Autor: <strong class="text-white">Wdson</strong></span>
+                </div>
+                <div class="glass-card p-2 w-full flex items-center justify-center bg-slate-950/80 border border-slate-700/60" style="height: 78vh;">
+                    <img src="fotos_trabalhos/wdson.jpg" alt="Topologia Wdson" class="w-full h-full object-contain rounded-lg">
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 17: PONTO FORTE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PROJETO #3 (Wdson) • PONTO FORTE NA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">✅</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    Mapeamento Minucioso de Setores e Cobertura
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Visão de Serviços da FANS:</strong> Identificou áreas vitais como reprografia, lanchonete, NAAP e financeiro.</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Preocupação com Mobilidade:</strong> Múltiplos pontos de transmissão sem fio espalhados na planta.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 18: CORREÇÃO TÉCNICA -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PROJETO #3 (Wdson) • CORREÇÃO TÉCNICA DA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    Correções de Engenharia da Imagem
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Duplo NAT Residencial:</strong> Roteadores domésticos via porta WAN isolam alunos e impedem acesso aos servidores e impressoras locais.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Switches em Cascata:</strong> Ligou switches centrais em série criando gargalo e ponto único de falha.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Impressoras Desconectadas:</strong> Três impressoras ficaram soltas no diagrama sem cabo Ethernet conectado.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 20: VEREDITO FINAL -->
+        <section class="slide">
+            <div class="max-w-4xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PROJETO #3 • VEREDITO OFICIAL DA AUDITORIA
+                </span>
+                
+                <h3 class="text-xl text-slate-400 font-bold uppercase mb-1">Aluno / Equipe</h3>
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight">
+                    Wdson
+                </h1>
+
+                <div class="glass-card p-6 w-full flex flex-col items-center justify-center border-t-4 border-cyan-400 mb-4">
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Status de Homologação</div>
+                    <div class="text-2xl md:text-3xl font-black text-amber-400 mb-4">HOMOLOGADO COM RESSALVA DE NAT</div>
+
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Nota Final da Avaliação</div>
+                    <div class="text-6xl md:text-7xl font-black text-white font-mono tracking-tight">
+                        8,0 <span class="text-3xl text-slate-500 font-normal">/ 10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 20: TRABALHO 4 - IMAGEM -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-2">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                        AUDITORIA DE PROJETO #4 • TOPOLOGIA ORIGINAL
+                    </span>
+                    <span class="text-lg font-bold text-slate-300">Autor: <strong class="text-white">André</strong></span>
+                </div>
+                <div class="glass-card p-2 w-full flex items-center justify-center bg-slate-950/80 border border-slate-700/60" style="height: 78vh;">
+                    <img src="fotos_trabalhos/andre_horizontal.png" alt="Topologia André" class="w-full h-full object-contain rounded-lg">
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 21: PONTO FORTE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PROJETO #4 (André) • PONTO FORTE NA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">✅</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    Esboço Visual dos Ambientes
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Delimitação dos Cômodos:</strong> Desenhou linhas para tentar representar a divisão espacial das salas da faculdade.</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Centralização Básica:</strong> Concentrou os links dos switches setoriais no <code>Switch5</code> ao lado do servidor.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 22: CORREÇÃO TÉCNICA -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PROJETO #4 (André) • CORREÇÃO TÉCNICA DA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    Topologia Muito Simplificada & Dispositivos Soltos
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Falta de Setorização Real:</strong> Apenas 4 ou 5 PCs genéricos, sem identificar com clareza a Secretaria, Coordenação e Labs da FANS.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Dispositivos Soltos:</strong> Módulos sem fio (<code>WirelessEndDevice</code>) e sensor IoT jogados na tela sem cabo ou associação.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Cabos Longos em Diagonal:</strong> Cabos cruzando o layout sem organização de canaletas ou racks setoriais.</div>
+        <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Roteamento Genérico:</strong> Uso de roteador simples (PT8200) sem configuração de subinterfaces ou VLANs.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 24: VEREDITO FINAL -->
+        <section class="slide">
+            <div class="max-w-4xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PROJETO #4 • VEREDITO OFICIAL DA AUDITORIA
+                </span>
+                
+                <h3 class="text-xl text-slate-400 font-bold uppercase mb-1">Aluno / Equipe</h3>
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight">
+                    André
+                </h1>
+
+                <div class="glass-card p-6 w-full flex flex-col items-center justify-center border-t-4 border-cyan-400 mb-4">
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Status de Homologação</div>
+                    <div class="text-2xl md:text-3xl font-black text-amber-400 mb-4">HOMOLOGADO COM RESSALVAS</div>
+
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Nota Final da Avaliação</div>
+                    <div class="text-6xl md:text-7xl font-black text-white font-mono tracking-tight">
+                        7,5 <span class="text-3xl text-slate-500 font-normal">/ 10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 24: IMAGEM DIEGO E JOÃO VICTOR -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-2">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                        AUDITORIA DE PROJETO #5 • TOPOLOGIA ORIGINAL
+                    </span>
+                    <span class="text-lg font-bold text-slate-300">Autores: <strong class="text-white">Diego e João Victor</strong></span>
+                </div>
+                <div class="glass-card p-2 w-full flex items-center justify-center bg-slate-950/80 border border-slate-700/60" style="height: 78vh;">
+                    <img src="fotos_trabalhos/Diego, João Victor.png" alt="Topologia Diego e João Victor" class="w-full h-full object-contain rounded-lg">
+                </div>
+            </div>
+        </section>
+    
+        <!-- SLIDE 25: PONTO FORTE DIEGO E JOÃO VICTOR -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PROJETO #5 (Diego e João Victor) • PONTO FORTE NA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">✅</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    O Projeto Mais Rico em Dispositivos Finais!
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    <div class="text-xl text-slate-200 font-medium">✓ <strong>Infraestrutura Massiva:</strong> Telefones IP (7960), projetores de salas de aula, cantina, reprografia e servidores dedicados.</div>
+                    <div class="text-xl text-slate-200 font-medium">✓ <strong>Excelente Dedicação Técnica:</strong> A equipe que mais adicionou equipamentos e tecnologias na topologia.</div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- SLIDE 26: CORREÇÕES E VEREDITO INTEGRADO (SLIDE 27 REMOVIDO) -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PROJETO #5 (Diego e João Victor) • CORREÇÃO & VEREDITO
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4 text-amber-400">
+                    Correções de Engenharia da Imagem
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-3 mb-4">
+                    <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Interface em Vermelho (Roteador Down):</strong> O cabo do Roteador 2911 está desligado (faltou <code>no shutdown</code> no console IOS).</div>
+                    <div class="text-xl text-slate-200 font-medium">⚠️ <strong>Rede Plana (Flat Network):</strong> Quase todos os equipamentos convergem direto no Core. O ideal é usar switches setoriais de acesso.</div>
+                </div>
+
+                <div class="glass-card px-8 py-4 w-full flex justify-between items-center border-t-4 border-cyan-400 bg-cyan-950/40">
+                    <div class="text-left">
+                        <div class="text-xs text-slate-400 uppercase font-black">Autores: Diego e João Victor</div>
+                        <div class="text-xl font-black text-emerald-400">HOMOLOGADO COM DESTAQUE</div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 uppercase font-black block">Nota Final</span>
+                        <span class="text-4xl font-black text-white font-mono">9,2 <span class="text-xl text-slate-500 font-normal">/ 10</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- SLIDE 32: TRABALHO 6 - IMAGEM -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center">
+                <div class="flex justify-between items-center w-full mb-2">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                        AUDITORIA DE PROJETO #6 • TOPOLOGIA ORIGINAL
+                    </span>
+                    <span class="text-lg font-bold text-slate-300">Autor: <strong class="text-white">João Augusto 🥇</strong></span>
+                </div>
+                <div class="glass-card p-2 w-full flex items-center justify-center bg-slate-950/80 border border-slate-700/60" style="height: 78vh;">
+                    <img src="fotos_trabalhos/joaaugusto.png" alt="Topologia João Augusto 🥇" class="w-full h-full object-contain rounded-lg">
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 33: PONTO FORTE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PROJETO #6 (João Augusto 🥇) • PONTO FORTE NA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">✅</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    Topologia Hierárquica Perfeita e Roteamento Ativo
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Hierarquia Pura:</strong> Roteador de Borda -> Switch de Distribuição -> Switches Setoriais -> Endpoints.</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Roteador Operacional (Link Verde):</strong> Único grupo que ativou a interface com <code>no shutdown</code> (UP/UP)!</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Detalhamento Máximo:</strong> Optou por conectar os 21 PCs individualmente, testando a ocupação total do Catalyst 24 portas!</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 34: CORREÇÃO TÉCNICA -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PROJETO #6 (João Augusto 🥇) • CORREÇÃO TÉCNICA DA IMAGEM
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    Servidores Centrais Conectados no Core
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-emerald-200 font-medium">✓ <strong>Serviços Corporativos:</strong> Servidor DNS/Web e Servidor de Arquivos integrados diretamente no Switch Central.</div>
+        <div class="text-xl text-slate-200 font-medium">✓ <strong>Estabilidade L2:</strong> Topologia em árvore pura, imune a tempestades de broadcast.</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 35: PONTO CRÍTICO -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-rose-500 bg-rose-950/60 text-rose-300">
+                    PROJETO #6 (João Augusto 🥇) • FALHA DE ARQUITETURA
+                </span>
+                <div class="text-5xl mb-2">🛑</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-rose-400">
+                    Próximo Nível: Expansão Wi-Fi e CFTV
+                </h2>
+                <div class="glass-card p-6 border-l-4 border-rose-500 w-full text-left space-y-4">
+                    
+        <div class="text-xl text-cyan-200 font-medium">💡 <strong>Para Fechar 10/10 Corporativo:</strong> Adicionar o Access Point corporativo para os alunos e switch para CFTV.</div>
+        <div class="text-xl text-emerald-300 font-bold">🏆 O projeto mais completo e tecnicamente impecável de toda a turma!</div>
+        
+                </div>
+            </div>
+        </section>
+        
+        <!-- SLIDE 36: VEREDITO FINAL -->
+        <section class="slide">
+            <div class="max-w-4xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PROJETO #6 • VEREDITO OFICIAL DA AUDITORIA
+                </span>
+                
+                <h3 class="text-xl text-slate-400 font-bold uppercase mb-1">Aluno / Equipe</h3>
+                <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight">
+                    João Augusto 🥇
+                </h1>
+
+                <div class="glass-card p-6 w-full flex flex-col items-center justify-center border-t-4 border-cyan-400 mb-4">
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Status de Homologação</div>
+                    <div class="text-2xl md:text-3xl font-black text-emerald-400 mb-4">PROJETO CAMPEÃO DE ARQUITETURA</div>
+
+                    <div class="text-xs text-slate-400 uppercase font-black tracking-widest mb-1">Nota Final da Avaliação</div>
+                    <div class="text-6xl md:text-7xl font-black text-white font-mono tracking-tight">
+                        9,8 <span class="text-3xl text-slate-500 font-normal">/ 10</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================== -->
+        <!-- SLIDE 37: QUADRO COMPARATIVO CONSOLIDADO   -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    PAINEL CONSOLIDADO DA TURMA 02
+                </span>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-white">
+                    QUADRO OFICIAL DE NOTAS & HOMOLOGAÇÃO
+                </h2>
+
+                <div class="glass-card p-6 w-full overflow-hidden text-left">
+                    <table class="w-full text-lg">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400 text-sm uppercase">
+                                <th class="pb-3">Aluno / Equipe</th>
+                                <th class="pb-3 text-center">Hierarquia L2</th>
+                                <th class="pb-3 text-center">Loops na Imagem</th>
+                                <th class="pb-3 text-center">Camada 3 (Roteador)</th>
+                                <th class="pb-3 text-right">Nota Final</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 font-medium">
+                            <tr>
+                                <td class="py-3 font-bold text-white">Pedro</td>
+                                <td class="text-center text-emerald-400 font-bold">Excelente</td>
+                                <td class="text-center text-emerald-400 font-bold">Zero Loops</td>
+                                <td class="text-center text-rose-400 font-mono">Sem Roteador</td>
+                                <td class="text-right font-black text-cyan-400 font-mono text-xl">9,0 / 10</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-bold text-white">Matheus, Vinicius e Phellipe</td>
+                                <td class="text-center text-emerald-400 font-bold">Excelente (Core Central)</td>
+                                <td class="text-center text-rose-400 font-bold font-mono">Loop em Anel</td>
+                                <td class="text-center text-rose-400 font-mono">Sem Roteador L3</td>
+                                <td class="text-right font-black text-cyan-400 font-mono text-xl">9,0 / 10</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-bold text-white">Wdson</td>
+                                <td class="text-center text-amber-400 font-bold">Cascata</td>
+                                <td class="text-center text-emerald-400 font-bold">Sem Loops</td>
+                                <td class="text-center text-rose-400 font-mono">Duplo NAT</td>
+                                <td class="text-right font-black text-cyan-400 font-mono text-xl">8,0 / 10</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-bold text-white">André</td>
+                                <td class="text-center text-amber-400 font-bold">Esboço Básico</td>
+                                <td class="text-center text-emerald-400 font-bold">Zero Loops</td>
+                                <td class="text-center text-amber-400 font-mono">Roteador Genérico</td>
+                                <td class="text-right font-black text-amber-400 font-mono text-xl">7,5 / 10</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-bold text-white">Diego e João Victor</td>
+                                <td class="text-center text-amber-400 font-bold">Rede Plana (Flat)</td>
+                                <td class="text-center text-emerald-400 font-bold">Zero Loops</td>
+                                <td class="text-center text-rose-400 font-mono">Link Vermelho (Down)</td>
+                                <td class="text-right font-black text-cyan-400 font-mono text-xl">9,2 / 10</td>
+                            </tr>
+                            <tr class="bg-emerald-950/30">
+                                <td class="py-3 font-black text-emerald-300">João Augusto 🥇</td>
+                                <td class="text-center text-emerald-400 font-bold">Estrela Hierárquica</td>
+                                <td class="text-center text-emerald-400 font-bold">Zero Loops</td>
+                                <td class="text-center text-emerald-400 font-bold font-mono">Link Verde (UP/UP)</td>
+                                <td class="text-right font-black text-emerald-400 font-mono text-2xl">9,8 / 10</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SLIDE 38: ABERTURA DOS 5 MANDAMENTOS       -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-6xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-rose-500 bg-rose-950/60 text-rose-300">
+                    CHECKLIST DE SOBREVIVÊNCIA • PROVA OFICIAL P03
+                </span>
+                <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6 text-white">
+                    OS 5 MANDAMENTOS DA INFRAESTRUTURA FANS
+                </h1>
+
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3 w-full text-left">
+                    <div class="glass-card p-4 border-t-4 border-cyan-400">
+                        <div class="text-2xl font-black text-cyan-400 mb-1">01</div>
+                        <div class="text-lg font-black text-white mb-1">Switch L2</div>
+                        <div class="text-sm text-slate-300 font-medium">Não Roteia Pacotes!</div>
+                    </div>
+                    <div class="glass-card p-4 border-t-4 border-rose-500">
+                        <div class="text-2xl font-black text-rose-400 mb-1">02</div>
+                        <div class="text-lg font-black text-white mb-1">Roteador</div>
+                        <div class="text-sm text-slate-300 font-medium">Nasce Desligado!</div>
+                    </div>
+                    <div class="glass-card p-4 border-t-4 border-amber-400">
+                        <div class="text-2xl font-black text-amber-400 mb-1">03</div>
+                        <div class="text-lg font-black text-white mb-1">Wi-Fi</div>
+                        <div class="text-sm text-slate-300 font-medium">Cuidado com Duplo NAT!</div>
+                    </div>
+                    <div class="glass-card p-4 border-t-4 border-indigo-400">
+                        <div class="text-2xl font-black text-indigo-400 mb-1">04</div>
+                        <div class="text-lg font-black text-white mb-1">Loops</div>
+                        <div class="text-sm text-slate-300 font-medium">Zero Triângulos!</div>
+                    </div>
+                    <div class="glass-card p-4 border-t-4 border-emerald-400">
+                        <div class="text-2xl font-black text-emerald-400 mb-1">05</div>
+                        <div class="text-lg font-black text-white mb-1">Portas</div>
+                        <div class="text-sm text-slate-300 font-medium">Dimensionamento Real!</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-xl text-emerald-300 font-bold bg-emerald-950/40 border border-emerald-500/40 px-6 py-3 rounded-full">
+                    🎯 Quem domina esses 5 pontos gabarita as questões de Cisco da P03!
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 39: MANDAMENTO 01 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    MANDAMENTO #01 • CAMADA 2 vs CAMADA 3
+                </span>
+                <div class="text-5xl mb-2">⚡</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-cyan-400">
+                    SWITCH L2 NÃO ROTEIA!
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-cyan-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Regra de Ouro: Isolou em VLANs? O Roteador é Obrigatório!
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Switch Catalyst 2960 só enxerga <strong>endereço MAC</strong>. Ele não tem tabela de rotas IP.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Para ligar a Secretaria ao Servidor em outra VLAN, conecte um cabo Tronco (Trunk 802.1Q) a um Roteador.
+                    </div>
+                    <div class="p-3 bg-cyan-950/50 rounded-lg text-cyan-200 font-mono text-base border border-cyan-500/30">
+                        Solução Cisco: Configurar Router-on-a-Stick com subinterfaces lógicas (g0/0.10 e g0/0.20).
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 40: MANDAMENTO 02 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-rose-500 bg-rose-950/60 text-rose-300">
+                    MANDAMENTO #02 • CISCO IOS
+                </span>
+                <div class="text-5xl mb-2">🔴</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-rose-400">
+                    ROTEADOR CISCO NASCE DESLIGADO!
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-rose-500 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Cabo Vermelho no Packet Tracer? Falta o comando sagrado!
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Toda porta física de roteador Cisco vem de fábrica em estado <strong>Administratively Down</strong>.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Não adianta colocar IP correto se a interface física não for ativada no CLI.
+                    </div>
+                    <div class="p-4 bg-rose-950/50 rounded-lg text-rose-200 font-mono text-lg border border-rose-500/30 space-y-1">
+                        <div>Router(config)# interface GigabitEthernet0/0</div>
+                        <div class="text-emerald-400 font-bold">Router(config-if)# no shutdown</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 41: MANDAMENTO 03 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    MANDAMENTO #03 • ARQUITETURA SEM FIO
+                </span>
+                <div class="text-5xl mb-2">⚠️</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    CUIDADO COM O DUPLO NAT!
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Roteador Residencial não é Access Point Corporativo!
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Ligar cabo na porta WAN de roteador doméstico cria uma barreira de NAT desnecessária.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Os celulares ficam isolados e não conseguem imprimir nem acessar servidores internos.
+                    </div>
+                    <div class="p-3 bg-amber-950/50 rounded-lg text-amber-200 font-mono text-base border border-amber-500/30">
+                        Padrão FANS: Usar Access Point corporativo (AP-PT) em modo Bridge transparente!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 42: MANDAMENTO 04 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    MANDAMENTO #04 • CAMADA 2 & STP
+                </span>
+                <div class="text-5xl mb-2">🔄</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-indigo-400">
+                    EVITE LOOPS EM TRIÂNGULO!
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-indigo-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        O Perigo Fatal: Tempestade de Broadcast (Broadcast Storm)
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Quadros Ethernet na Camada 2 <strong>não possuem TTL</strong> (Time to Live).
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Três switches ligados em círculo sem Spanning-Tree ativo entram em colapso com 100% de CPU.
+                    </div>
+                    <div class="p-3 bg-indigo-950/50 rounded-lg text-indigo-200 font-mono text-base border border-indigo-500/30">
+                        Regra de Ouro: Em topologias simples, todos os switches falam apenas com o Core (Estrela)!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 43: MANDAMENTO 05 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    MANDAMENTO #05 • CABEAMENTO ESTRUTURADO
+                </span>
+                <div class="text-5xl mb-2">📐</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    DIMENSIONAMENTO FÍSICO DE PORTAS
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Engenharia de Capacidade: Portas de Acesso vs Uplinks
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Na vida real, 21 PCs no LAB 1 demandam <strong>21 conexões de porta</strong> no rack.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Switch Catalyst 2960 de 24 portas fecha a conta: 21 PCs + 1 Uplink Core + 2 reservas.
+                    </div>
+                    <div class="p-3 bg-emerald-950/50 rounded-lg text-emerald-200 font-mono text-base border border-emerald-500/30">
+                        Norma ANSI/TIA-568: Respeite sempre o limite de 90m de lance horizontal + 10m de patch cords!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- BLOCO DA VISITA TÉCNICA: POP DA VERO       -->
+        <!-- ========================================== -->
+
+        <!-- SLIDE 39: VISITA TÉCNICA - POP DA VERO -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    EXPERIÊNCIA PRÁTICA DE CAMPO • OPERADORA DE TELECOM
+                </span>
+                <div class="text-6xl mb-3">🏢⚡</div>
+                <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tight mb-4 text-white leading-tight">
+                    POP DA <span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">VERO</span>
+                </h1>
+                <p class="text-2xl text-slate-200 font-semibold max-w-3xl mb-8">
+                    Visita Técnica à Infraestrutura de Telecomunicações e Núcleo Regional da Operadora.
+                </p>
+                <div class="flex items-center gap-3 text-cyan-300 bg-cyan-950/40 border border-cyan-500/40 px-6 py-3 rounded-full text-lg font-bold">
+                    🚀 Do simulador Packet Tracer direto para o Datacenter Real!
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 40: O QUE É O POP -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    CONCEITO DE ENGENHARIA DE REDES
+                </span>
+                <div class="text-5xl mb-2">🌐</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-white">
+                    O POP (<span class="text-indigo-400">PONTO DE PRESENÇA</span>)
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-indigo-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-indigo-300">
+                        O Coração Regional da Operadora
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Enlaces de Alta Capacidade:</strong> Onde os grandes troncos de fibra óptica de alta capacidade chegam e se interligam ao backbone.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Roteadores & Comutação:</strong> Onde ficam os roteadores de borda (BGP/MPLS), switches de agregação e plataformas ópticas.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Energia de Missão Crítica:</strong> Racks de energia, retificadores e bancos de baterias que seguram a bronca quando falta luz na cidade!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 41: CURIOSIDADES & DEBATE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    MOMENTO WAR ROOM • RODA DE CONVERSA
+                </span>
+                <div class="text-6xl mb-3">💬🤔</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    CURIOSIDADES?
+                </h2>
+                <p class="text-2xl md:text-3xl text-white font-bold mb-8">
+                    Espaço aberto para perguntas, impressões e dúvidas sobre a visita ao POP da Vero!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full text-left">
+                    <div class="glass-card p-5 border-t-4 border-amber-400">
+                        <div class="text-sm text-amber-300 font-bold uppercase mb-1">Racks & Fibras</div>
+                        <div class="text-base text-slate-200">Como é a organização real dos DIOs e cordões ópticos nos bastidores?</div>
+                    </div>
+                    <div class="glass-card p-5 border-t-4 border-cyan-400">
+                        <div class="text-sm text-cyan-300 font-bold uppercase mb-1">Energia & Baterias</div>
+                        <div class="text-base text-slate-200">Como funciona a autonomia dos no-breaks e bancos de baterias na prática?</div>
+                    </div>
+                    <div class="glass-card p-5 border-t-4 border-emerald-400">
+                        <div class="text-sm text-emerald-300 font-bold uppercase mb-1">Operação Real</div>
+                        <div class="text-base text-slate-200">Qual foi o maior impacto ao ver uma infraestrutura de telecom corporativa de perto?</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- BLOCO: FAREJADORES DE REDE (SNIFFERS)      -->
+        <!-- ========================================== -->
+
+        <!-- SLIDE 42: INTRODUÇÃO AOS NETWORK SNIFFERS -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    DIAGNÓSTICO E AUDITORIA DE TRÁFEGO • FERRAMENTAS
+                </span>
+                <div class="text-6xl mb-3">🔍📡</div>
+                <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 text-white leading-tight">
+                    FAREJADORES DE REDE<br>
+                    <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
+                        NETWORK SNIFFERS
+                    </span>
+                </h1>
+                <p class="text-2xl text-slate-200 font-semibold max-w-4xl mb-8">
+                    Como enxergar em tempo real cada pacote trafegando pelos cabos, switches e roteadores da sua infraestrutura.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left">
+                    <div class="glass-card p-6 border-l-4 border-cyan-400">
+                        <div class="text-xs text-cyan-400 font-bold uppercase mb-1">Padrão da Indústria</div>
+                        <h3 class="text-2xl font-black text-white mb-2">Profissional & Técnico</h3>
+                        <p class="text-xl text-slate-200 font-medium leading-relaxed">
+                            Ferramentas profundas para dissecar cada bit do cabeçalho de rede (ex: <strong>Wireshark</strong> e <strong>tcpdump</strong>).
+                        </p>
+                    </div>
+
+                    <div class="glass-card p-6 border-l-4 border-emerald-400">
+                        <div class="text-xs text-emerald-400 font-bold uppercase mb-1">Uso Rápido & Visual</div>
+                        <h3 class="text-2xl font-black text-white mb-2">Amigável & Direto</h3>
+                        <p class="text-xl text-slate-200 font-medium leading-relaxed">
+                            Utilitários gráficos e portáteis para ver quem está usando a internet na hora (ex: <strong>GlassWire</strong> e <strong>CurrPorts</strong>).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 43: WIRESHARK -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    PADRÃO PROFISSIONAL • ANÁLISE DE PROTOCOLOS
+                </span>
+                <div class="text-5xl mb-2">🦈🔬</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 text-cyan-400">
+                    WIRESHARK: A LUPA DA REDE
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-cyan-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        A ferramenta de captura de pacotes mais famosa e completa do mundo
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Dissecação Total de Camadas:</strong> Mostra cada pacote Ethernet, IP, TCP, UDP, DNS ou HTTP entrando e saindo da placa de rede.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Diagnóstico de Falhas:</strong> Identifica retransmissões TCP, perdas de pacotes, ataques de rede e falhas de handshake.
+                    </div>
+                    <div class="p-3 bg-cyan-950/50 rounded-lg text-cyan-200 font-mono text-base border border-cyan-500/30">
+                        ⚠️ Ponto de Atenção: Exibe milhares de linhas técnicas por segundo e exige sólido conhecimento de redes para interpretar os filtros.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 44: TCPDUMP -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PADRÃO SERVIDORES & LINUX • MÁXIMA PERFORMANCE
+                </span>
+                <div class="text-5xl mb-2">🐧⚡</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 text-indigo-400">
+                    TCPDUMP: CAPTURA VIA TERMINAL
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-indigo-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        O sniffer nativo de servidores Linux e firewalls de alta velocidade
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Operação 100% em Linha de Comando (CLI):</strong> Não depende de interface gráfica pesada; consome quase zero de memória e CPU.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Auditoria Remota via SSH:</strong> Ideal para capturar tráfego diretamente na borda do servidor ou roteador corporativo.
+                    </div>
+                    <div class="p-3 bg-indigo-950/50 rounded-lg text-indigo-200 font-mono text-base border border-indigo-500/30">
+                        💡 Dica de Engenheiro: Use <code>tcpdump -w captura.pcap</code> para gravar o tráfego e abri-lo depois com interface gráfica no Wireshark!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 45: GLASSWIRE -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    SIMPLICIDADE & VISUAL • MONITORAMENTO DE BANDA
+                </span>
+                <div class="text-5xl mb-2">📊🛡️</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 text-emerald-400">
+                    GLASSWIRE: TRÁFEGO EM GRÁFICOS
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        A opção mais amigável e visual para Windows e Android
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Visualização Intuitiva de Consumo:</strong> Em vez de códigos incompreensíveis, exibe gráficos limpos de consumo de banda por aplicativo.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Alertas Imediatos de Conexão:</strong> Notifica o usuário na hora se um programa novo ou desconhecido tentar acessar a internet.
+                    </div>
+                    <div class="p-3 bg-emerald-950/50 rounded-lg text-emerald-200 font-mono text-base border border-emerald-500/30">
+                        ✓ Ideal Para: Usuários e técnicos que precisam saber rapidamente quem está devorando a conexão de internet da máquina.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 46: CURRPORTS (NIRSOFT) -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PORTÁTIL & INSTANTÂNEO • AUDITORIA DE PORTAS
+                </span>
+                <div class="text-5xl mb-2">🔌⚡</div>
+                <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-4 text-amber-400">
+                    CURRPORTS: AUDITORIA DE PORTAS
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Utilitário minúsculo da NirSoft: direto ao ponto e sem instalação
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Raio-X de Conexões Ativas:</strong> Abre uma lista em tabela mostrando exatamente quais processos estão com portas TCP/UDP abertas.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Mapeamento de Destinos:</strong> Revela o nome do programa (PID), porta local e o endereço IP remoto conectado no momento.
+                    </div>
+                    <div class="p-3 bg-amber-950/50 rounded-lg text-amber-200 font-mono text-base border border-amber-500/30">
+                        ✓ Grande Vantagem: Executável portátil que roda direto do pendrive, perfeito para suporte e checagem rápida de segurança em 5 segundos!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ========================================== -->
+        <!-- SLIDE 44: ABERTURA DOS ARTIGOS CIENTÍFICOS -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    TRABALHO DE CONCLUSÃO DA DISCIPLINA • ARTIGO APLICADO
+                </span>
+                <div class="text-5xl mb-2">🌍⚡</div>
+                <h1 class="text-4xl md:text-6xl font-black uppercase tracking-tight mb-3 text-white leading-tight">
+                    O MUNDO SEM INTERNET:<br>
+                    <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
+                        A VIDA DE UM NÔMADE DIGITAL
+                    </span>
+                </h1>
+
+                <p class="text-2xl text-slate-200 font-semibold max-w-4xl mb-6">
+                    Pesquisa aplicada em duplas para construir uma infraestrutura de telecomunicações off-grid e resiliente.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full text-left">
+                    <div class="glass-card p-5 border-t-4 border-cyan-400">
+                        <div class="text-xs text-cyan-400 font-bold uppercase mb-1">Formato</div>
+                        <div class="text-xl font-black text-white">Artigo Científico em Duplas</div>
+                    </div>
+                    <div class="glass-card p-5 border-t-4 border-indigo-400">
+                        <div class="text-xs text-indigo-400 font-bold uppercase mb-1">Missão</div>
+                        <div class="text-xl font-black text-white">Rede 100% Desconectada</div>
+                    </div>
+                    <div class="glass-card p-5 border-t-4 border-emerald-400">
+                        <div class="text-xs text-emerald-400 font-bold uppercase mb-1">Entrega</div>
+                        <div class="text-xl font-black text-white">Paper + PoC Funcional</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 45: PEÇA 1 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    PEÇA #01 DO QUEBRA-CABEÇA • SERVIDOR LOCAL
+                </span>
+                <div class="text-5xl mb-2">🧠</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-cyan-400">
+                    O CORAÇÃO: SERVIDOR OFFLINE & DNS LOCAL
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-cyan-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Missão: O conhecimento humano preservado no seu bolso
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Servidor plug-and-play em Raspberry Pi ou mini PC gerando rede Wi-Fi autônoma.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Stack Chave:</strong> Kiwix (Wikipedia offline completa), DNS Hijacking (Captive Portal) e Maps local.
+                    </div>
+                    <div class="p-3 bg-cyan-950/50 rounded-lg text-cyan-200 font-mono text-base border border-cyan-500/30">
+                        Desafio do Artigo: Latência de entrega e consumo de energia com bateria solar.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- SLIDE 47: PEÇA 3 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-indigo-400 bg-indigo-950/60 text-indigo-300">
+                    PEÇA #03 DO QUEBRA-CABEÇA • REDES DESCENTRALIZADAS
+                </span>
+                <div class="text-5xl mb-2">🕸️</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-indigo-400">
+                    A TEIA: REDES MESH & BITCHAT BLE
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-indigo-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Missão: Mensagens saltando de celular em celular sem operadora
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Topologia Peer-to-Peer (P2P) usando Bluetooth Low Energy (BLE) e Wi-Fi Direct.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Stack Chave:</strong> Protocolo Nostr, criptografia ponta a ponta e relay local.
+                    </div>
+                    <div class="p-3 bg-indigo-950/50 rounded-lg text-indigo-200 font-mono text-base border border-indigo-500/30">
+                        Desafio do Artigo: Roteamento multi-hop e vazamento de bateria em densidade populacional.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 48: PEÇA 4 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-amber-400 bg-amber-950/60 text-amber-300">
+                    PEÇA #04 DO QUEBRA-CABEÇA • SINCRONIZAÇÃO ASSÍNCRONA
+                </span>
+                <div class="text-5xl mb-2">💾</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-amber-400">
+                    A MEMÓRIA: STORE-AND-FORWARD & DTN
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-amber-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Missão: Troca de dados com "Mulas Humanas" (Delay-Tolerant Networking)
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Quando não há link direto, o nó armazena os dados e repassa assim que cruza com outro dispositivo.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Stack Chave:</strong> RFC 5050 (Bundle Protocol), sincronização offline e verificação por hash.
+                    </div>
+                    <div class="p-3 bg-amber-950/50 rounded-lg text-amber-200 font-mono text-base border border-amber-500/30">
+                        Desafio do Artigo: Resolução de conflitos de dados sem relógio NTP conectado à internet.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 49: PEÇA 5 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    PEÇA #05 DO QUEBRA-CABEÇA • ECONOMIA DESCENTRALIZADA
+                </span>
+                <div class="text-5xl mb-2">🪙</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-emerald-400">
+                    A ECONOMIA: ECASH, CASHU & TRANSAÇÕES OFFLINE
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-emerald-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Missão: Comércio e troca de valores sem internet e sem bancos
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Moeda digital com Assinaturas Cegas de Chaum (Blind Signatures) e tokens criptográficos portáveis.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Stack Chave:</strong> Protocolo Cashu, comprovantes assinados localmente e liquidação assíncrona.
+                    </div>
+                    <div class="p-3 bg-emerald-950/50 rounded-lg text-emerald-200 font-mono text-base border border-emerald-500/30">
+                        Desafio do Artigo: Prevenção de Gasto Duplo (Double Spending) em ambiente 100% off-grid.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 50: PEÇA 6 -->
+        <section class="slide">
+            <div class="max-w-5xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-3 border border-cyan-400 bg-cyan-950/60 text-cyan-300">
+                    PEÇA #06 DO QUEBRA-CABEÇA • IA OFF-GRID
+                </span>
+                <div class="text-5xl mb-2">🤖</div>
+                <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tight mb-5 text-cyan-400">
+                    O ORÁCULO: MODELOS DE IA LOCAIS (SLMs)
+                </h2>
+
+                <div class="glass-card p-6 border-l-4 border-cyan-400 w-full text-left space-y-4">
+                    <div class="text-2xl font-black text-white">
+                        Missão: Tomada de decisão, medicina e síntese técnica sem conexão com nuvem
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • Modelos de linguagem compactos (Small Language Models - 1B a 3B) rodando direto na CPU local.
+                    </div>
+                    <div class="text-xl text-slate-200 font-medium">
+                        • <strong>Stack Chave:</strong> Ollama / llama.cpp, RAG offline indexando manuais de sobrevivência e primeiros socorros.
+                    </div>
+                    <div class="p-3 bg-cyan-950/50 rounded-lg text-cyan-200 font-mono text-base border border-cyan-500/30">
+                        Desafio do Artigo: Quantização em 4-bits e inferência em hardware com restrição térmica.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- ========================================== -->
+        <!-- SLIDE 52: ENCERRAMENTO                     -->
+        <!-- ========================================== -->
+        <section class="slide">
+            <div class="max-w-4xl w-full flex flex-col items-center text-center">
+                <span class="px-5 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-4 border border-emerald-400 bg-emerald-950/60 text-emerald-300">
+                    AULA 14 CONCLUÍDA COM SUCESSO!
+                </span>
+
+                <div class="text-6xl mb-3">🏆🎓</div>
+
+                <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tight mb-5 text-white leading-tight">
+                    PARABÉNS,<br>
+                    <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-emerald-400 bg-clip-text text-transparent">
+                        ENGENHEIROS DA TURMA 02!
+                    </span>
+                </h1>
+
+                <p class="text-2xl text-slate-300 max-w-2xl font-medium mb-8">
+                    A auditoria revelou soluções brilhantes e pontos de atenção vitais. Dominem os 5 mandamentos e sucesso absoluto na Prova Oficial P03!
+                </p>
+
+                <div class="p-5 rounded-2xl bg-white/5 border border-white/10 w-full text-slate-400 text-lg">
+                    Faculdade de Nova Serrana (FANS) • Engenharia de Redes • Prof. Jhones Sena
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const deck = document.getElementById('deck-container');
+        const slides = document.querySelectorAll('.slide');
+        const currentSlideEl = document.getElementById('current-slide');
+        const totalSlidesEl = document.getElementById('total-slides');
+        const progressBar = document.getElementById('progress-bar');
+        
+        let currentIndex = 0;
+        const totalSlides = 53;
+        totalSlidesEl.textContent = totalSlides;
+
+        function updateDeck() {
+            deck.style.transform = `translateX(-${currentIndex * 100}vw)`;
+            slides.forEach((s, idx) => {
+                if (idx === currentIndex) {
+                    s.classList.add('active');
+                } else {
+                    s.classList.remove('active');
+                }
+            });
+            currentSlideEl.textContent = currentIndex + 1;
+            const pct = ((currentIndex + 1) / totalSlides) * 100;
+            progressBar.style.width = `${pct}%`;
+        }
+
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+                updateDeck();
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateDeck();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                currentIndex = 0;
+                updateDeck();
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                currentIndex = totalSlides - 1;
+                updateDeck();
+            }
+        });
+
+        updateDeck();
+    </script>
+</body>
+</html>
